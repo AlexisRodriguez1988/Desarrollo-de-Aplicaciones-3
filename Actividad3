@@ -1,0 +1,69 @@
+import Foundation
+
+var continuar = true
+
+while continuar {
+    print("\nMenu de areas")
+    print("1- Area del cuadrado")
+    print("2- Area del rectangulo")
+    print("3- Area del triangulo")
+    print("4- Area del circulo")
+    print("5- Salir")
+    print("Por favor introduce una opcion (numero): ", terminator: "")
+    
+    if let opcion = readLine() {
+        switch opcion {
+        case "1":
+            print("Introduce el valor del lado: ", terminator: "")
+            if let textoLado = readLine(), let lado = Double(textoLado) {
+                let area = lado * lado
+                print(String(format: "El area del cuadrado es: %.6f", area))
+            } else {
+                print("Error: Introduce un valor numerico valido.")
+            }
+            
+        case "2":
+            print("Introduce el valor del lado 1: ", terminator: "")
+            let textoLado1 = readLine() ?? ""
+            print("Introduce el valor del lado 2: ", terminator: "")
+            let textoLado2 = readLine() ?? ""
+            
+            if let lado1 = Double(textoLado1), let lado2 = Double(textoLado2) {
+                let area = lado1 * lado2
+                print(String(format: "El area del rectangulo es: %.6f", area))
+            } else {
+                print("Error: Introduce valores numericos validos.")
+            }
+            
+        case "3":
+            print("Introduce el valor de la base: ", terminator: "")
+            let textoBase = readLine() ?? ""
+            print("Introduce el valor de la altura: ", terminator: "")
+            let textoAltura = readLine() ?? ""
+            
+            if let base = Double(textoBase), let altura = Double(textoAltura) {
+                let area = (base * altura) / 2.0
+                print(String(format: "El area del triangulo es: %.6f", area))
+            } else {
+                print("Error: Introduce valores numericos validos.")
+            }
+            
+        case "4":
+            print("Introduce el valor del radio: ", terminator: "")
+            if let textoRadio = readLine(), let radio = Double(textoRadio) {
+                let pi = 3.1416
+                let area = pi * radio * radio
+                print(String(format: "El area del circulo es: %.6f", area))
+            } else {
+                print("Error: Introduce un valor numerico valido.")
+            }
+            
+        case "5":
+            print("Saliendo del menu de areas...")
+            continuar = false
+            
+        default:
+            print("Opcion no valida. Por favor elige un numero del 1 al 5.")
+        }
+    }
+}
