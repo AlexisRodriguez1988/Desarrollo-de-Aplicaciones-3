@@ -1,0 +1,80 @@
+struct Articulo {
+    var nombre: String
+    var cantidad: Int
+}
+
+
+var inventario: [Articulo] = []
+var continuar = true
+
+
+while continuar {
+    print("\nMENU")
+    print("1. Registrar articulos.")
+    print("2. Ver lista de articulos.")
+    print("3. Consultar articulos en existencias.")
+    print("4. Salir.")
+    print("Elige una opcion (numero):")
+    
+    if let opcion = readLine() {
+        switch opcion {
+        case "1":
+            print("\n1. Registrar articulo")
+            print("Por favor escriba la cantidad de articulos que desea ingresar")
+            
+            if let entradaTotal = readLine(), let total = Int(entradaTotal), total > 0 {
+                print("\nRegistro de articulos")
+                
+                for i in 1...total {
+                    print("Ingrese el nombre del articulo, posteriormente presione enter:")
+                    print("Articulo \(i)", terminator: " ")
+                    let nombre = readLine() ?? "Sin nombre"
+                    
+                    print("Ingrese la cantidad de este articulo:")
+                    print("Cantidad \(i)", terminator: " ")
+                    let cantidadTexto = readLine() ?? "0"
+                    let cantidad = Int(cantidadTexto) ?? 0
+                    
+                    let nuevoArticulo = Articulo(nombre: nombre, cantidad: cantidad)
+                    inventario.append(nuevoArticulo)
+                }
+            } else {
+                print("Por favor, ingrese una cantidad numerica valida mayor a 0.")
+            }
+            
+        case "2":
+            print("\n2. Ver lista de articulos.")
+            print("Listado de productos")
+            
+            if inventario.isEmpty {
+                print("No hay articulos registrados aun.")
+            } else {
+                for (indice, item) in inventario.enumerated() {
+                    print("Articulo \(indice + 1) \(item.nombre)")
+                    print("Cantidad \(indice + 1) \(item.cantidad)")
+                }
+            }
+            
+        case "3":
+            print("\n3. Consultar articulos en existencias.")
+            
+            if inventario.isEmpty {
+                print("No hay articulos en existencia.")
+            } else {
+                for (indice, item) in inventario.enumerated() {
+                    if item.cantidad > 0 {
+                        print("Articulo \(indice + 1): \(item.nombre)")
+                        print("Cantidad \(indice + 1): \(item.cantidad)")
+                    }
+                }
+            }
+            
+        case "4":
+            print("\nSaliendo del sistema de inventario...")
+            continuar = false
+            
+        default:
+            print("\nOpcion no valida. Por favor elige un numero del 1 al 4.")
+        }
+    }
+}
